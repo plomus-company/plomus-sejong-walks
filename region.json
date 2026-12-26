@@ -1,0 +1,9 @@
+{
+  "slug":"sejong","name":"세종","en":"SEJONG","tag":"붓꽃에서 이응다리까지, 세종의 하루",
+  "places":[
+    {"name":"국립세종수목원","en":"Sejong National Arboretum","theme":"garden","model":"flowers","time":"morning","item":"붓꽃 책갈피","fact":"사계절꽃길 끝에 커다란 유리꽃이 피었어요. 사계절전시온실을 설계할 때 붓꽃에서 모양을 따왔대요.","question":"사계절전시온실이 닮은 꽃은 무엇일까요?","answers":["연꽃","붓꽃","해바라기"],"correct":1},
+    {"name":"세종호수공원","en":"Sejong Lake Park","theme":"city","model":"lake","time":"dusk","item":"조약돌 자석","fact":"호수에 노을이 번져요. 다섯 테마 섬 중 수상무대섬은 금강 물살에 매끈해진 조약돌을 본떴어요.","question":"수상무대섬의 디자인은 무엇에서 따왔을까요?","answers":["돛단배","소나무","조약돌"],"correct":2},
+    {"name":"금강보행교","en":"Geumgang Pedestrian Bridge","theme":"river","model":"arch","time":"night","item":"이응 배지","fact":"이응다리의 위층에는 산책길이 있어요. 발밑으로는 자전거 전용도로가 이어져요.","question":"이응다리 아래층은 누구를 위한 길일까요?","answers":["자전거를 타는 사람","산책하는 사람","자동차를 운전하는 사람"],"correct":0}
+  ],
+  "sources":["https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=d7e25243-943b-4cb7-a984-061bf25baeab","https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d25bea6d-fce9-4dea-b98c-76b70932ec01","https://korean.visitkorea.or.kr/detail/ms_detail.do?big_area=&big_category=&cotid=c95db770-ff20-4a0c-bf2b-c45bc2a6335d&mid_category="]
+}
