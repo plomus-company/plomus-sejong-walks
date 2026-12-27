@@ -255,7 +255,14 @@ function village(x,y,z,s=1,open=false){
    box(0x335949,u,y+3.74*s,z+2.46*s*f,1.24*s,.21*s,.61*s)
    box(0xb34b30,u,y+3.56*s,z+2.51*s*f,.71*s,.18*s,.56*s)
   }
+  // KW-X3. Stone footings and paired inset panels on the closest bays.
+  const frontX3=s>=.8&&Math.abs(x)<15&&z>=-8
+  if(frontX3)cyl(0xb3aa9d,u,y+.546*s,z+2.41*s,.233*s,.162*s,.91,10)
   if(k===2||open)continue
+  if(frontX3)for(const side of [-1,1]){
+   box(0x885339,u+(1+side*.39)*s,y+.842*s,z+2.48*s,.685*s,.49*s,.046*s)
+   box(0xd3ae6c,u+(1+.09*side)*s,y+1.183*s,z+2.51*s,.073*s,.124*s,.051*s)
+  }
   box(0x603623,u+s,y+1.97*s,z+2.4*s,1.77*s,2.93*s,.13*s)
   box(night?0xffcc7c:0xd6ccad,u+s,y+2.26*s,z+2.48*s,1.52*s,1.95*s,.045*s,null,night)
   for(let j=-3;j<=3;j++)box(0x68412c,u+(1+.217*j)*s,y+2.27*s,z+2.512*s,.047*s,2*s,.041*s)
@@ -483,8 +490,29 @@ function detail8(model){
   }
  }
 }
+function bridgeX3(){
+ skyline(-23,.74)
+ // The front arc and the far bank are joined by the same closed deck.
+ const at=t=>[14.5*Math.cos(t),-4.4+8.62*Math.sin(t)]
+ for(let i=0;i<64;i++){
+  const [x,z]=at(i*pi/32),[u,v]=at((i+1)*pi/32)
+  const beam=(c,y,h,d,lit=false)=>box(c,(x+u)/2,y,(z+v)/2,Math.hypot(u-x,v-z)+d*.117,h,d,null,lit,0,Math.atan2(z-v,u-x))
+  beam(0x495677,1.79,.29,1.48)
+  beam(0x947657,3.67,.31,1.51)
+  beam(0xffcb60,3.91,.13,1.6,true)
+  beam(0x568aed,1.976,.078,1.55,true)
+  box(0xc3b6a1,x,2.76,z,.114,1.68,.116)
+  box(0xe7d9bf,x,4.252,z,.067,.61,.069)
+  if(i%4===0){
+   cyl(0x7e8582,x,.54,z,.34,2.31,1.37,8)
+   box(0xffeabc,x,4.62,z,.116,.221,.116,null,true)
+  }
+ }
+}
+
 function destination(p){
  const model=p.model
+ if(model==='arch')return bridgeX3()
  detail8(model)
  if(['rock','cliffs','falls','crater'].includes(model)){
   if(model==='crater'){
